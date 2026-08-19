@@ -1,0 +1,17 @@
+[Unit]
+Description=AE/JE Deck Studio Dashboard
+After=network.target
+
+[Service]
+# Edit these two paths for your machine, then:
+#   sudo cp aeje-dashboard.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now aeje-dashboard
+User=www-data
+WorkingDirectory=/opt/aeje-dashboard
+ExecStart=/opt/aeje-dashboard/venv/bin/gunicorn app:app --bind 0.0.0.0:8000 --timeout 300 --workers 2
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
